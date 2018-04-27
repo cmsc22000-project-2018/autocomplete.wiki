@@ -1,3 +1,4 @@
+# Program Description
 ## Purpose
 A tool which will either automatically complete a word entered by a user or, if prompted, will suggest all possible completions for a given prefix.
 
@@ -9,3 +10,38 @@ A tool which will either automatically complete a word entered by a user or, if 
 1. **Batch Mode**
 
      Given a file containing a list of prefixes, provides the total number of completions available for each prefix. If prompted, will also produce all the possible completions for each prefix, up to a configurable maximum. 
+
+## General Method
+* Requires that a collection of words (typically "all" the words in the English language) are pre-loaded into the Redis server. 
+* For testing purposes, the tool must also allow these words to be loaded from scratch when the tool starts running
+* The collection of all words will be provided by a dictionary, stored as a trie
+
+## Interface (ROUGH DRAFT)
+### Interactive Mode
+**Automatic completion (when prefix has only one completion):**
+
+**_[TO DO]_**: Flesh out details. I am not sure this strategy will work? is it even possible using C? will it be too inefficient? Need help from team members who researched shells more extensively
+* **Is there a way to keep track of each individual letter a user types and move down the tree in real-time?**
+* Using a shell somehow, each individual letter/keystroke the user types will be tracked in order to move down the trie accordingly/in real-time.
+
+     **_[Are we accounting for if a user deletes/changes their entry? Can we move back up the trie? Is this something we want to ask the trie team to incorporate in their trie struct?]_**
+* Once a node is reached that has only one child, that child is automatically inserted
+
+**When the Tab key is pressed:**
+* When the tab key is pressed, the keystroke inputs and corresponding movement down the tree is halted
+* All the qualifying descendants under the current position are listed (qualifies if the descendent is an actual complete word)
+
+     **_[IF THE TREE CANNOT BE TRAVERSED IN REAL TIME AS THE USER TYPES LETTERS:]_**
+* Given the prefix entered by the user, the trie will be searched (using trie functions provided by the trie team) in order to determine if the prefix exits within the trie
+* If the prefix does not exist, return no result/error 
+
+     **_[maybe we could have the option for the user to add the entry into the trie?]_**
+* If the prefix exists, all of its qualifying descendants are listed
+* **_Then, somehow, the user is allowed to choose from the list or continue typing_**
+
+**_[NEED HELP WITH SHELL STUFF/USER INTERFACE/COMMAND LINE ARGUMENTS/AND HOW THEY ARE INCORPORATED INTO THIS]_**
+
+### Batch Mode:
+
+
+## Implementation/Functions (Baseline)
