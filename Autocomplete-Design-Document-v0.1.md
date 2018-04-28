@@ -45,3 +45,11 @@ A tool which will either automatically complete a word entered by a user or, if 
 
 
 ## Implementation/Functions (Baseline)
+
+# Class: Dictionary
+**Data Type: 
+Refer to the [Trie Team's Design Document](https://github.com/cmsc22000-project-2018/redis-tries/wiki/Design-Document-v1) for the trie_t data structure and other baseline trie operations. 
+
+* int trie_contains?(char *prefix, trie_t *t)
+
+     
