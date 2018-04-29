@@ -57,7 +57,7 @@ A tool which will either automatically complete a word entered by a user or, if 
 
 # Implementation/Functions (Baseline)
 
-**Refer to the [Trie Team's Design Document](https://github.com/cmsc22000-project-2018/redis-tries/wiki/Design-Document-v1) for the trie_t data structure and other baseline trie operations.**
+**Refer to the [Trie Team's Design Document](https://github.com/cmsc22000-project-2018/redis-tries/wiki/Design-Document-v1) for the trie_t data structure and other baseline trie operations, as well as the [API Team's Design Document](https://github.com/cmsc22000-project-2018/api/wiki/Team-API:-Design-Document) for several more advanced functions such as get_valid_children etc.** 
 
 ### Class: Prefix
 ** Data Types:**
@@ -69,14 +69,6 @@ Functions:
 * prefix_exists? 
 * int trie_contains?(char *prefix, trie_t *t)
 * no_of_completions
-
-### Class: Dict
-**Data types:**
-* dict: trie_t
-
-**Functions**
-* add_word(char*): dict
-
 
 ### Class: Entry_t
 **Data Types:**
