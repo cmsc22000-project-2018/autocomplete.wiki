@@ -44,7 +44,7 @@ A tool which will either automatically complete a word entered by a user or, if 
 ### Batch Mode:
 
 **To enter batch mode:**
-* Run ./autocomplete with one (or optionally two) ints, and 1 (or optionally two) files.
+* Run ./autocomplete with one (or optionally two) ints, and one (or optionally two) files.
 * First flag indicates whether word options will additionally be displayed as opposed to just number of options. Mandatory, as the presence of this argument will also indicate that batch mode is desired.
 * Second flag sets the number of words that will be displayed, assuming the flag above enables their display. Optional, as a default value is available.
 * First file is the input file to be parsed by batch mode. **Not** an argument, piped in as usual via terminal. Mandatory.
