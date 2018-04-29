@@ -71,10 +71,10 @@ A tool which will either automatically complete a word entered by a user or, if 
 
 ### Mode: Shell
 **Local variables:**
-* current_entry
+* prefix* current_entry
 
 **Functions: (draft)**
-* mode?
+* get_current_variable (not defined here but the primary function used)
 * enter_selector
 
 ### Mode: Batch
