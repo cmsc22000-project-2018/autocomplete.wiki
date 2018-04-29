@@ -43,6 +43,17 @@ A tool which will either automatically complete a word entered by a user or, if 
 
 ### Batch Mode:
 
+**To enter batch mode:**
+* Run ./autocomplete with one (or optionally two) ints, and 1 (or optionally two) files.
+* First flag indicates whether word options will additionally be displayed as opposed to just number of options. Mandatory, as the presence of this argument will also indicate that batch mode is desired.
+* Second flag sets the number of words that will be displayed, assuming the flag above enables their display. Optional, as a default value is available.
+* First file is the input file to be parsed by batch mode. **Not** an argument, piped in as usual via terminal. Mandatory.
+* Second file is the output file to recieve the information returned. Likewise **not** an argument, but piped in as usual via terminal. Optional, as the output will default to stdout.
+
+**Formatting of Input and Output**
+* Input follows prefix\nprefix\nprefix style with a newline following each prefix. Non-letters will be ignored entirely, and _not_ end the prefix.
+* Output will be formatted as prefix: num_completions [completion1, completion2, ... completionN]\n
+* (With the bracketed words' presence determined by the first flag above, and N by the second)
 
 # Implementation/Functions (Baseline)
 
