@@ -28,7 +28,7 @@ A tool which will either automatically complete a word entered by a user or, if 
 * If a tab input is received, display **(!!! How this display works is still being determined by the shell team !!!)** the first 10 (by length, then alphabetization) children returned by get_valid_children above. If there were more than 10, also display a ... to indicate this. If there were none, display a message and allow the user to exit the 'selection' display with tab or esc.
 * The user then either selects **(!!! Again, how this is done is still being determined !!!)** one of the displayed options, or exits the selection with tab or esc.
 
-**Both of the preceding functionalities continue until the user exits the shell.
+**Both of the preceding functionalities continue until the user exits the shell.**
 
 
 ### Batch Mode:
