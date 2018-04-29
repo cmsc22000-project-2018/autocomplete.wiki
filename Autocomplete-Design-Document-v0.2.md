@@ -49,7 +49,7 @@ A tool which will either automatically complete a word entered by a user or, if 
 
 **Refer to the [Trie Team's Design Document](https://github.com/cmsc22000-project-2018/redis-tries/wiki/Design-Document-v1) for the trie_t data structure and other baseline trie operations, as well as the [API Team's Design Document](https://github.com/cmsc22000-project-2018/api/wiki/Team-API:-Design-Document) for several more advanced functions such as get_valid_children etc.** 
 
-### Class: Dictionary
+### Class: Dictionary (Defined elsewhere, noted here for reference)
 **Data Types:**
 * trie_t* dict
 
@@ -57,7 +57,7 @@ A tool which will either automatically complete a word entered by a user or, if 
 * char** list_valid_children(char* pf, trie_t* dict, int tot_children)
 * trie_t* define_new_word(char* pf, trie_t* dict)
 
-### Class: Prefix_suggestions_t
+### Struct: Prefix_suggestions_t
 **Data Types:**
 * char* prefix
 * char** possible_completions
@@ -66,26 +66,16 @@ A tool which will either automatically complete a word entered by a user or, if 
 **Functions:** 
 * int prefix_exists?(char* pf, trie_t* dict)
 
-### Class: Shell
+### Mode: Shell
 **Functions:**
 * tab_pressed?
 * next_entry
 * mode?
 * last_letter_typed
 
-### Class: Batch
-**Data Types:**
-* file: file
+### Mode: Batch
 
 **Functions:**
 * void init_parser()
 * void parse_next_prefix()
-* void print_tot_completions(int max_words_shown)
-
-### Class: Interactive
-**Functions:**
-* is_user_typing?
-
-
-
-     
+* void print_tot_completions(int max_words_shown)     
