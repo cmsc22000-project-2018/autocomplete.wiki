@@ -16,7 +16,7 @@ A tool which will either automatically complete a word entered by a user or, if 
 * For testing purposes, the tool must also allow these words to be loaded from scratch when the tool starts running
 * The collection of all words will be provided by a dictionary, stored as a trie
 
-## Interface (ROUGH DRAFT)
+## Interface
 ### Interactive Mode
 **To enter interactive mode, simply run ./autocomplete with no arguments or files attached.**
 
