@@ -52,11 +52,11 @@ A tool which will either automatically complete a word entered by a user or, if 
 ** Data Types:**
 * char* prefix
 * char** possible_completions
+* int* num_completions
 
 Functions: 
-* prefix_exists? * int trie_contains?(char *prefix, trie_t *t)
-
-* complete_word?
+* prefix_exists? 
+* int trie_contains?(char *prefix, trie_t *t)
 * no_of_completions
 
 ### Class: Dict
