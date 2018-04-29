@@ -20,6 +20,13 @@ A tool which will either automatically complete a word entered by a user or, if 
 ### Interactive Mode
 **To enter interactive mode, simply run ./autocomplete with no arguments or files attached.**
 
+**Functionality occuring passively as the user types in the shell:**
+* After any letter is typed or deleted, the current line in the shell will be pulled. Starting at the end of that line, ignoring special characters, the string after the most recent space character will be passed to get_valid_children and the resulting prefix struct will be stored.
+* If the resulting prefix has only one valid child (including itself), the string mentioned above will be deleted from the end of the line and replaced by that valid child.
+* If a tab input is recieved, display **(!!! How this display works is still being determined by the shell team !!!)** the first 10 (by length, then alphebatization) children returned by get_valid_children above. If there were more than 10, also display a ... to indicate this. If there were none, display a message and allow the user to exit the 'selection' display with tab or esc.
+* The user then either selects **(!!! Again, how this is done is still being determined !!!)** one of the displayed options, or exits the selection with tab or esc.
+* This functionality loops until the user exits the shell.
+
 **Automatic completion (when prefix has only one completion):**
 
 **_[TO DO]_**: Flesh out details. I am not sure this strategy will work? is it even possible using C? will it be too inefficient? Need help from team members who researched shells more extensively
