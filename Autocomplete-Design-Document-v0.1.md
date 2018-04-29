@@ -18,6 +18,8 @@ A tool which will either automatically complete a word entered by a user or, if 
 
 ## Interface (ROUGH DRAFT)
 ### Interactive Mode
+**To enter interactive mode, simply run ./autocomplete with no arguments or files attached.
+
 **Automatic completion (when prefix has only one completion):**
 
 **_[TO DO]_**: Flesh out details. I am not sure this strategy will work? is it even possible using C? will it be too inefficient? Need help from team members who researched shells more extensively
