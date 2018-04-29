@@ -18,7 +18,7 @@ A tool which will either automatically complete a word entered by a user or, if 
 
 ## Interface (ROUGH DRAFT)
 ### Interactive Mode
-**To enter interactive mode, simply run ./autocomplete with no arguments or files attached.
+**To enter interactive mode, simply run ./autocomplete with no arguments or files attached.**
 
 **Automatic completion (when prefix has only one completion):**
 
