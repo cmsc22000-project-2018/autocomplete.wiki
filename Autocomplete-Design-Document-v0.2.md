@@ -79,4 +79,7 @@ A tool which will either automatically complete a word entered by a user or, if 
 **Functions:**
 * void init_parser()
 * void parse_next_prefix()
+
+   * Should run list_valid_children and put correct data in prefix_suggestions_t struct
+
 * void print_tot_completions(int max_words_shown)     
