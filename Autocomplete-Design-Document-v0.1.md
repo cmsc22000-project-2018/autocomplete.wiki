@@ -61,33 +61,42 @@ A tool which will either automatically complete a word entered by a user or, if 
 
 **Refer to the [Trie Team's Design Document](https://github.com/cmsc22000-project-2018/redis-tries/wiki/Design-Document-v1) for the trie_t data structure and other baseline trie operations, as well as the [API Team's Design Document](https://github.com/cmsc22000-project-2018/api/wiki/Team-API:-Design-Document) for several more advanced functions such as get_valid_children etc.** 
 
-### Class: Prefix
-** Data Types:**
-* char* prefix
-* char** possible_completions
-* int* num_completions
-
-Functions: 
-* prefix_exists? 
-* int trie_contains?(char *prefix, trie_t *t)
-* no_of_completions
-
-### Class: Entry_t
+### Class: Dictionary
 **Data Types:**
-* char* current_entry
-* trie_t* children
-* int EOW
+* trie_t* dict
 
 **Functions:**
-* entry_t* next_entry(char* typed_letter, trie_t* 
-* char** list_complete_children
+* char** list_valid_children(char* pf, trie_t* dict, int tot_children)
+* trie_t* define_new_word(char* pf, trie_t* dict)
 
+### Class: Prefix_suggestions_t
+**Data Types:**
+* char* prefix
+* char** possible_completions
+* int* tot_completions
+
+**Functions:** 
+* int prefix_exists?(char* pf, trie_t* dict)
 
 ### Class: Shell
-*funcs: tab_pressed?, current_entry?, mode?
+**Functions:**
+* tab_pressed?
+* next_entry
+* mode?
+* last_letter_typed
 
 ### Class: Batch
+**Data Types:**
+* file: file
+
+**Functions:**
+* void init_parser()
+* void parse_next_prefix()
+* void print_tot_completions(int max_words_shown)
+
 ### Class: Interactive
+**Functions:**
+* is_user_typing?
 
 
 
