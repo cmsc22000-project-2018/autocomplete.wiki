@@ -55,31 +55,33 @@ A tool which will either automatically complete a word entered by a user or, if 
 
 **Functions:**
 * char** list_valid_children(char* pf, trie_t* dict, int tot_children)
+     * lists all the children of a prefix, if they are complete words
 * trie_t* define_new_word(char* pf, trie_t* dict)
+     * adds a word to the dictionary
 
-### Struct: Prefix_suggestions_t
-**Data Types:**
+### Class: Prefix_suggestions
+**Prefix_suggestions_t Data Structure:**
 * char* prefix
 * char** possible_completions
 * int* tot_completions
 
 **Functions:** 
 * int prefix_exists?(char* pf, trie_t* dict)
+     * checks if a given prefix exists in the dictionary trie
 
 ### Mode: Shell
+**Local variables:**
+* current_entry
+
 **Functions: (draft)**
-* tab_pressed?
-* next_entry
 * mode?
-* last_letter_typed
-* is_user_typing?
+* enter_selector
 
 ### Mode: Batch
-
 **Functions:**
 * void init_parser()
 * void parse_next_prefix()
 
-   * Should run list_valid_children and put correct data in prefix_suggestions_t struct
+   * Runs list_valid_children and put correct data in prefix_suggestions_t struct
 
 * void print_tot_completions(int max_words_shown)     
