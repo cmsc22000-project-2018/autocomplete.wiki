@@ -67,11 +67,12 @@ A tool which will either automatically complete a word entered by a user or, if 
 * int prefix_exists?(char* pf, trie_t* dict)
 
 ### Mode: Shell
-**Functions:**
+**Functions: (draft)**
 * tab_pressed?
 * next_entry
 * mode?
 * last_letter_typed
+* is_user_typing?
 
 ### Mode: Batch
 
