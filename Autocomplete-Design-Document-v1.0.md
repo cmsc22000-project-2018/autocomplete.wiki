@@ -30,6 +30,12 @@ A tool which will either automatically complete a word entered by a user or, if 
 
 **Both of the preceding functionalities continue until the user exits the shell.**
 
+**Example scenarios for Interactive mode:**
+*Jane Doe opens the tool by running ./autocomplete. Because she did not include any flags or files, the default mode is interactive mode. She starts typing "I like amphibi". When she hits the "o" key, the word she has been typing "amphibio" is automatically completed for her: "amphibious", and her sentence now looks like "I like amphibious".
+*She continues to type the rest of her sentence: "I like amphibious cre", and realizes that she is not sure how to spell "creatures". She hits the Tab key. The screen displays "Too many completions, please try to keep typing". 
+*She follows the directions, and continues typing. She adds two more letters, 't' and 'u', to her sentence: "I like amphibious cretu". Jane presses the Tab key again. The screen displays "No possible completions. Keep typing or press CTRL+H for more options." If Jane presses CTRL+H, one of the options could be to add "cretu" to the dictionary, or to run spellcheck on "cretu". Jane doesn't do either, but rather gives up and closes the tool.
+*Jane decides to reopen the tool by running ./autocomplete. She starts typing a sentence, "My favorite animal is the giraf", but stops typing because she forgets whether there are two or one f's in "giraffe". She hits the tab button. On the screen, she then sees a list of words: "giraffe, giraffes, giraffish" (each separated by a newline, specific formatting details to be determined later). Jane uses the arrow keys to select "giraffe", then hits enter. Her sentence is finished for her: "My favorite animal is the giraffe".
+
 
 ### Batch Mode:
 
@@ -44,6 +50,10 @@ A tool which will either automatically complete a word entered by a user or, if 
 * Input follows prefix\nprefix\nprefix style with a newline following each prefix. Non-letters will be ignored entirely, and _not_ end the prefix.
 * Output will be formatted as prefix: num_completions [completion1, completion2, ... completionN]\n
 * (With the bracketed words' presence determined by the first flag above, and N by the second)
+
+**Example scenarios for Batch mode:**
+
+
 
 # Implementation/Functions (Baseline)
 
