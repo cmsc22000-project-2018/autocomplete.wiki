@@ -30,11 +30,11 @@ A tool which will either automatically complete a word entered by a user or, if 
 
 **Both of the preceding functionalities continue until the user exits the shell.**
 
-**Example scenarios for Interactive mode:**
-*Jane Doe opens the tool by running ./autocomplete. Because she did not include any flags or files, the default mode is interactive mode. She starts typing "I like amphibi". When she hits the "o" key, the word she has been typing "amphibio" is automatically completed for her: "amphibious", and her sentence now looks like "I like amphibious".
-*She continues to type the rest of her sentence: "I like amphibious cre", and realizes that she is not sure how to spell "creatures". She hits the Tab key. The screen displays "Too many completions, please try to keep typing". 
-*She follows the directions, and continues typing. She adds two more letters, 't' and 'u', to her sentence: "I like amphibious cretu". Jane presses the Tab key again. The screen displays "No possible completions. Keep typing or press CTRL+H for more options." If Jane presses CTRL+H, one of the options could be to add "cretu" to the dictionary, or to run spellcheck on "cretu". Jane doesn't do either, but rather gives up and closes the tool.
-*Jane decides to reopen the tool by running ./autocomplete. She starts typing a sentence, "My favorite animal is the giraf", but stops typing because she forgets whether there are two or one f's in "giraffe". She hits the tab button. On the screen, she then sees a list of words: "giraffe, giraffes, giraffish" (each separated by a newline, specific formatting details to be determined later). Jane uses the arrow keys to select "giraffe", then hits enter. Her sentence is finished for her: "My favorite animal is the giraffe".
+**Example Scenario: Jane Doe**
+* Jane Doe opens the tool by running ./autocomplete. Because she did not include any flags or files, the default mode is interactive mode. She starts typing "I like amphibi". When she hits the "o" key, the word she has been typing "amphibio" is automatically completed for her: "amphibious", and her sentence now looks like "I like amphibious".
+* Jane continues to type the rest of her sentence: "I like amphibious cre", and realizes that she is not sure how to spell "creatures". She hits the Tab key. The screen displays "Too many completions, please try to keep typing". 
+* Jane follows the directions, and continues typing. She adds two more letters, 't' and 'u', to her sentence: "I like amphibious cretu". She presses the Tab key again. The screen displays "No possible completions. Keep typing or press CTRL+H for more options." If she presses CTRL+H, one of the options could be to add "cretu" to the dictionary, or to run spellcheck on "cretu". Jane doesn't do either, but rather gives up and closes the tool.
+* Jane decides to reopen the tool by running ./autocomplete. She starts typing a sentence, "My favorite animal is the giraf", but stops typing because she forgets whether there are two or one f's in "giraffe". She hits the tab button. On the screen, she then sees a list of words: "giraffe, giraffes, giraffish" (each separated by a newline, specific formatting details to be determined later). Jane uses the arrow keys to select "giraffe", then hits enter. Her sentence is finished for her: "My favorite animal is the giraffe".
 
 
 ### Batch Mode:
@@ -51,9 +51,10 @@ A tool which will either automatically complete a word entered by a user or, if 
 * Output will be formatted as prefix: num_completions [completion1, completion2, ... completionN]\n
 * (With the bracketed words' presence determined by the first flag above, and N by the second)
 
-**Example scenarios for Batch mode:**
-
-
+**Example Scenario: John Doe**
+* John Doe is playing a word game against his friends. The players are given a list of prefixes and are awarded points for each complete word they can come up with. John decides to cheat. He types up the list on his computer, and saves it as "list.txt". He opens the autocomplete tool by running "./autocomplete -0 list.txt". The screen then displays his list back to him, but next to each prefix there is a number (total possible complete words) and up to ten words next to it.
+* John wants to see more than ten words after each prefix, so he runs "./autocomplete -0 -20 list.txt". He then sees the same results, but now with up to 20 complete words after each prefix. 
+* John looks at his results and sees a lot of really rare words that not many people would recognize. He knows that if he submits all of them, he will probably be suspected of cheating. John, having cheated in this game before, has saved his own version of a dictionary which does not include a lot of exotic or overly advanced words. He wants to see what possible completions the prefixes have in this custom dictionary. He runs "./autocomplete -0 list.txt mydict.txt". On his screen, he now sees the possible completions for the list, but it only includes words that come from his own custom dictionary. John is happy with the results, so he writes them down and submits his answers. Nobody knows that he cheated, and John wins the game. He doesn't get anything in return though, just the knowledge that he cheated on a silly word game. 
 
 # Implementation/Functions (Baseline)
 
