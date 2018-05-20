@@ -7,7 +7,9 @@ The tool autocomplete will help provide users with various autocompletions of wo
 1) In the case that a whole text file of prefixes is given, the tool will retrieve a specified number of possible completions, list the first N completions, and report the number of total completions for each prefix given.
 
 (Interactive mode)
+
 2) In the case that the user is typing interactively and there are more than one possible completions for the current prefix at the time "tab" is pressed, the tool will display up to 10 possible completions of the word. The tool will also allow the user to continue typing in autocomplete mode while updating the display of possible completions in real time.
+
 3) In the case that the user is typing interactively and there is only one possible completion of a prefix, the tool will automatically complete a word entered by a user and allow the user to continue typing. 
 
 ## Modes
