@@ -1,11 +1,19 @@
 # Program Description
 ## Purpose
-A tool which will either automatically complete a word entered by a user or, if prompted, will suggest all possible completions for a given prefix.
+
+The tool autocomplete will help provide users with various autocompletions of words in different use cases:
+
+(Batch mode)
+1) In the case that a whole text file of prefixes is given, the tool will retrieve a specified number of possible completions, list the first N completions, and report the number of total completions for each prefix given.
+
+(Interactive mode)
+2) In the case that the user is typing interactively and there are more than one possible completions for the current prefix at the time "tab" is pressed, the tool will display up to 10 possible completions of the word. The tool will also allow the user to continue typing in autocomplete mode while updating the display of possible completions in real time.
+3) In the case that the user is typing interactively and there is only one possible completion of a prefix, the tool will automatically complete a word entered by a user and allow the user to continue typing. 
 
 ## Modes
 1. **Interactive Mode** 
 
-     Given a prefix typed by the user, the tool will automatically complete the word if the prefix only has one possible completion. If the user presses the Tab key, the tool will display a list of all possible completions of the prefix (or, if there are over ten possibilities, will indicate that there are too many options) from which the user can either select, or continue to type. 
+     Given a prefix typed by the user, the tool will automatically complete the word if the prefix only has one possible completion. If the user presses the Tab key, the tool will display a list of up to 10 possible completions of the prefix (if there are over ten possibilities, will indicate that there are too many options) from which the user can either select, or continue to type. 
 
 1. **Batch Mode**
 
@@ -13,8 +21,8 @@ A tool which will either automatically complete a word entered by a user or, if 
 
 ## General Method
 * Requires that a collection of words (typically "all" the words in the English language) are pre-loaded into the Redis server. 
-* For testing purposes, the tool must also allow these words to be loaded from scratch when the tool starts running
-* The collection of all words will be provided by a dictionary, stored as a trie
+* For testing purposes, the tool must also allow these words to be loaded from scratch when the tool starts running by parsing a dictionary.
+* The collection of all words will be provided by a dictionary, stored as a trie in a redis server.
 
 ## Interface
 ### Interactive Mode
@@ -32,8 +40,11 @@ A tool which will either automatically complete a word entered by a user or, if 
 
 **Example Scenario: Jane Doe**
 * Jane Doe opens the tool by running ./autocomplete. Because she did not include any flags or files, the default mode is interactive mode. She starts typing "I like amphibi". When she hits the "o" key, the word she has been typing "amphibio" is automatically completed for her: "amphibious", and her sentence now looks like "I like amphibious".
-* Jane continues to type the rest of her sentence: "I like amphibious cre", and realizes that she is not sure how to spell "creatures". She hits the Tab key. The screen displays "Too many completions, please try to keep typing". 
-* Jane follows the directions, and continues typing. She adds two more letters, 't' and 'u', to her sentence: "I like amphibious cretu". She presses the Tab key again. The screen displays "No possible completions. Keep typing or press CTRL+H for more options." If she presses CTRL+H, one of the options could be to add "cretu" to the dictionary, or to run spellcheck on "cretu". Jane doesn't do either, but rather gives up and closes the tool.
+
+* Jane continues to type the rest of her sentence: "I like amphibious cre", and realizes that she is not sure how to spell "creatures". She hits the Tab key. The screen displays the first ten possible completions, which includes the word "creature". She selects this word and continues to type. 
+
+* If she had misspelled creature and added two more letters, 't' and 'u', to her sentence: "I like amphibious cretu", the autocomplete would function like this if she presses the Tab key again: The screen displays "No possible completions. Keep typing or press CTRL+H for more options." If she presses CTRL+H, one of the options could be to add "cretu" to the dictionary, or to run spellcheck on "cretu". Jane doesn't do either, but rather gives up and closes the tool.
+
 * Jane decides to reopen the tool by running ./autocomplete. She starts typing a sentence, "My favorite animal is the giraf", but stops typing because she forgets whether there are two or one f's in "giraffe". She hits the tab button. On the screen, she then sees a list of words: "giraffe, giraffes, giraffish" (each separated by a newline, specific formatting details to be determined later). Jane uses the arrow keys to select "giraffe", then hits enter. Her sentence is finished for her: "My favorite animal is the giraffe".
 
 
